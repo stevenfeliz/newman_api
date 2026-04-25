@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://app:5000",
+      "enabled": true
+    }
+  ]
+}

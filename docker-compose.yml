@@ -1,0 +1,31 @@
+
+services:
+  app:
+    build: . # Hacemos el Build desde el dockerfile en la ruta
+    container_name: practica # Le asignamos nombre al contenedor
+    ports: ["5000:5000"] # Declaramos los puertos PuertoLocal:PuertoDocker
+  # postman:
+  #   image: postman/newman
+  #   depends_on: [app]
+  newman:
+    build:
+      context: .
+      dockerfile: Dockerfile.newman
+    container_name: newman_runner
+    volumes:
+      - ./tests:/etc/newman
+    working_dir: /etc/newman
+    depends_on:
+      - app
+    entrypoint: >
+      sh -c "
+      until curl -s http://app:5000/health > /dev/null; do
+        echo 'Esperando app...';
+        sleep 2;
+      done &&
+      newman run collection.json
+      -e environment.json
+      --reporters cli,htmlextra
+      --reporter-htmlextra-export report.html
+      "
+    

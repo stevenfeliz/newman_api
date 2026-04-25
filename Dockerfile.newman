@@ -1,0 +1,5 @@
+FROM postman/newman:alpine
+
+# instalar curl + reporter html
+RUN apk add --no-cache curl \
+    && npm install -g newman-reporter-htmlextra
